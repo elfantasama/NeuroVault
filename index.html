@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroVault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Pantalla de login -->
+  <section id="login-screen">
+    <div class="video-container">
+      <video autoplay muted loop playsinline id="bgvideo">
+        <source src="v_neurovault.mp4" type="video/mp4">
+      </video>
+
+      <div class="overlay" id="overlay">
+        <h2>Bienvenido a <span class="highlight">NeuroVault</span></h2>
+
+        <div class="buttons" id="buttonsContainer">
+          <button id="showRegister">Crear Cuenta</button>
+          <button id="showLogin">Iniciar Sesión</button>
+          <button id="guestBtn">Entrar como Invitado</button>
+        </div>
+
+        <!-- Modal de registro -->
+        <div id="registerModal" class="modal hidden">
+          <div class="modal-box">
+            <span class="close" id="closeRegister">&times;</span>
+            <h3>Crear cuenta</h3>
+            <input type="text" id="regNombre" placeholder="Nombre completo" />
+            <input type="email" id="regEmail" placeholder="Correo electrónico" />
+            <input type="password" id="regPassword" placeholder="Contraseña" />
+            <button id="registerSubmit">Registrar</button>
+            <p id="regMessage" class="small"></p>
+          </div>
+        </div>
+
+        <!-- Modal de login -->
+        <div id="loginModal" class="modal hidden">
+          <div class="modal-box">
+            <span class="close" id="closeLogin">&times;</span>
+            <h3>Iniciar sesión</h3>
+            <input type="email" id="logEmail" placeholder="Correo electrónico" />
+            <input type="password" id="logPassword" placeholder="Contraseña" />
+            <button id="loginSubmit">Entrar</button>
+            <p id="logMessage" class="small"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pantalla principal del usuario -->
+  <section id="vault-screen" class="hidden">
+    <div class="topbar">
+      <h2>Tus Cápsulas ✨</h2>
+      <div>
+        <span id="userBadge"></span>
+        <button id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="capsule-form">
+      <input id="capsuleTitle" placeholder="Título de la cápsula" />
+      <textarea id="capsuleContent" placeholder="Tu recuerdo..."></textarea>
+
+      <label>Fecha y hora de apertura:</label>
+      <input id="capsuleDate" type="datetime-local" />
+
+      <label>Archivos (múltiples):</label>
+      <input id="capsuleFiles" type="file" multiple />
+      <div id="filePreview" class="file-preview">
+        <p class="small">No hay archivos seleccionados.</p>
+      </div>
+
+      <div class="row-inline">
+        <button id="createCapsule">Crear Cápsula</button>
+        <button id="clearFiles" type="button">Limpiar archivos</button>
+      </div>
+    </div>
+
+    <div id="capsulesContainer"></div>
+  </section>
+
+  <!-- Script principal -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+/* styles.css (minimal y responsive) */
+
+
+
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color:#fff;
+  background:#000;
+  min-height:100vh;
+}
+
+/* video */
+.video-container{
+  
+  position:relative;
+  width:100%;height:100vh;
+  overflow:hidden
+
+}
+
+.video-container video{
+  
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0
+}
+
+.overlay{
+  
+  position:relative;
+  z-index:1;
+  text-align:center;
+  margin-top:14vh;padding:0 1rem
+
+}
+
+
+.highlight{
+  color:#ff6f61
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px
+
+}
+
+button{
+  padding:0.8rem 1.4rem;
+  border:none;
+  border-radius:10px;
+  background:#ff6f61;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer
+}
+
+
+button:hover{
+  transform:translateY(-3px);
+  background:#ff3b2f
+
+}
+
+.modal{
+  position:fixed;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.6)
+}
+
+.modal-box{
+  background:#111;
+  padding:1.2rem;
+  border-radius:10px;
+  width:90%;
+  max-width:420px;
+  position:relative
+}
+
+.modal .close{
+
+  position:absolute;
+  right:12px;
+  top:8px;
+  cursor:pointer;
+  font-size:1.3rem
+}
+
+.hidden{
+  display:none
+}
+
+/* vault */
+#vault-screen
+
+{padding:1.25rem 1rem;background:linear-gradient(180deg,rgba(224, 54, 97, 0.6),rgba(0, 255, 191, 0.459))}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 0
+}
+
+.capsule-form{
+  background:rgba(255,255,255,0.03);
+  padding:12px;
+  border-radius:10px;
+  margin-top:12px
+}
+
+input,textarea{
+  width:100%;
+  padding:0.8rem;
+  margin:0.5rem 0;
+  border-radius:8px;
+  border:none
+}
+
+textarea{
+  min-height:100px
+
+}
+
+.file-preview{
+  border:1px dashed rgba(255,255,255,0.08);
+  padding:8px;
+  border-radius:8px;
+  min-height:60px}
+
+
+.capsules-list{
+  
+  margin-top:12px
+}
+
+.small{
+  
+  font-size:0.9rem;
+  color:#ddd
+
+}
+
+
+.row-inline{
+  display:flex;
+  gap:8px
+
+}
+
+@media(
+  max-width:520px
+
+  ){
+    .overlay
+    {
+      margin-top:8vh
+
+  }
+  .buttons
+
+  {
+    flex-direction:column
+  }
+}
+
+
+
+
+
+
+
+
+
+.abrir-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.abrir-btn:hover {
+  background-color: #45a049;
+}
