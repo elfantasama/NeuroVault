@@ -19,7 +19,8 @@ $user = $result->fetch_assoc();
 if ($user && password_verify($password, $user['password'])) {
   session_start();
   $_SESSION['user'] = ["id" => $user['id'], "nombre" => $user['nombre'], "email" => $email];
-  echo json_encode(["success" => true, "user" => $_SESSION['user']]);
+   session_write_close();
+  echo json_encode(["success" => true, "user" => $_SESSION['user'], "sid" => session_id()]);
 } else {
   echo json_encode(["success" => false, "error" => "Correo o contraseña incorrectos"]);
 }

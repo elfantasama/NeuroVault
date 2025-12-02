@@ -29,30 +29,22 @@ $stmt->bind_param("sss", $nombre, $email, $hash);
 
 if ($stmt->execute()) {
   session_start();
-  $_SESSION['user'] = ["nombre" => $nombre, "email" => $email];
-  echo json_encode(["success" => true]);
+  $user_id = $conn->insert_id;
+  $_SESSION['user'] = ["id" => $user_id, "nombre" => $nombre, "email" => $email];
+  session_write_close();
+  echo json_encode(["success" => true, "user" => $_SESSION['user'], "sid" => session_id()]);
+  exit;
 } else {
   echo json_encode(["success" => false, "error" => "Error al registrar"]);
 }
 
 $stmt->close();
+
 $conn->close();
 
 
-//Guardar el contendo de la capsula del tiempo//que funcione porfavor🥺
-
-$nombre = $_POST['nombre de capsula'] ?? '';
-$descripcion = $_POST['descripción'] ?? '';
-$contenido = $_POST['contenido'] ?? '';
-$archivos = $_POST['pdf,doc,dia,json,html,css,js,php,py,sql,docx,pptx,exe'] ?? '';
-$videos = $_POST['mlt,mp3,mp4']
-$imagenes = $_POST['png,jpg'] ?? '';
- 
 
 
 
-
-
-
-
+// Fin: registro de usuario. Se eliminó lógica ajena de guardar cápsula para evitar respuestas JSON mezcladas.
 ?>

@@ -3,47 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo neurovault .png">
   <title>NeuroVault</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-  <!-- Pantalla de login -->
-  <section id="login-screen">
+  <section id="login-screen"> 
     <div class="video-container">
       <video autoplay muted loop playsinline id="bgvideo">
         <source src="v_neurovault.mp4" type="video/mp4">
       </video>
-
       <div class="overlay" id="overlay">
         <h2>Bienvenido a <span class="highlight">NeuroVault</span></h2>
-
         <div class="buttons" id="buttonsContainer">
           <button id="showRegister">Crear Cuenta</button>
           <button id="showLogin">Iniciar Sesión</button>
           <button id="guestBtn">Entrar como Invitado</button>
         </div>
-
-        <!-- Modal de registro -->
         <div id="registerModal" class="modal hidden">
           <div class="modal-box">
             <span class="close" id="closeRegister">&times;</span>
+
             <h3>Crear cuenta</h3>
-            <input type="text" id="regNombre" placeholder="Nombre completo" />
-            <input type="email" id="regEmail" placeholder="Correo electrónico" />
-            <input type="password" id="regPassword" placeholder="Contraseña" />
+            <input type="text" id="regNombre" placeholder="Nombre completo" autocomplete="off" />
+            <input type="email" id="regEmail" placeholder="Correo electrónico" autocomplete="off" />
+            <input type="password" id="regPassword" placeholder="Contraseña" autocomplete="new-password" />
             <button id="registerSubmit">Registrar</button>
             <p id="regMessage" class="small"></p>
           </div>
         </div>
-
-        <!-- Modal de login -->
         <div id="loginModal" class="modal hidden">
           <div class="modal-box">
             <span class="close" id="closeLogin">&times;</span>
             <h3>Iniciar sesión</h3>
-            <input type="email" id="logEmail" placeholder="Correo electrónico" />
-            <input type="password" id="logPassword" placeholder="Contraseña" />
+            <input type="email" id="logEmail" placeholder="Correo electrónico" autocomplete="off" />
+            <input type="password" id="logPassword" placeholder="Contraseña" autocomplete="current-password" />
             <button id="loginSubmit">Entrar</button>
             <p id="logMessage" class="small"></p>
           </div>
@@ -52,13 +46,38 @@
     </div>
   </section>
 
-  <!-- Pantalla principal del usuario -->
   <section id="vault-screen" class="hidden">
     <div class="topbar">
-      <h2>Tus Cápsulas ✨</h2>
-      <div>
-        <span id="userBadge"></span>
-        <button id="logoutBtn">Cerrar sesión</button>
+      <div class="topbar-left">
+        <h2>Tus Cápsulas </h2>
+      </div>
+    </div>
+
+    <div id="cornerCapsule" class="corner-capsule">
+      <img id="cornerCapsuleImg" src="icono neurovault.png" alt="Opciones" onerror="this.src='logo neurovault .png'" />
+      <div id="cornerMenu" class="corner-menu hidden">
+        <div class="corner-header">
+          <span id="cornerUserName"></span>
+          <button id="cornerLogoutBtn">Cerrar sesión</button>
+        </div>
+        <button id="cornerManualTech">Ver manual técnico</button>
+        <button id="cornerManualUser">Ver manual de usuario</button>
+        <hr />
+        <h4 id="cornerPwdTitle">Contraseña</h4>
+        <input type="password" id="cornerOldPassword" placeholder="Contraseña anterior" />
+        <input type="password" id="cornerNewPassword" placeholder="Nueva contraseña" />
+        <input type="password" id="cornerConfirmPassword" placeholder="Confirmar contraseña" />
+        <button id="cornerChangePassword">Cambiar contraseña</button>
+        <p id="cornerPwdMessage" class="small"></p>
+        <hr />
+        <h4 id="cornerAccountTitle">Cuenta</h4>
+        <button id="cornerDeleteAccount" class="danger">Eliminar cuenta permanentemente</button>
+        <p id="cornerAccountMessage" class="small"></p>
+        <hr />
+        <h4 id="cornerPersonalTitle">Personalización</h4>
+        <div class="row-inline">
+          <label><input type="checkbox" id="cornerThemeToggle" /> <span id="cornerThemeLabel">Modo claro</span></label>
+        </div>
       </div>
     </div>
 
@@ -70,7 +89,7 @@
       <input id="capsuleDate" type="datetime-local" />
 
       <label>Archivos (múltiples):</label>
-      <input id="capsuleFiles" type="file" multiple />
+      <input id="capsuleFiles" name="archivos[]" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.txt,.js,.php,.html,.css,.sql,.py,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip" />
       <div id="filePreview" class="file-preview">
         <p class="small">No hay archivos seleccionados.</p>
       </div>
@@ -78,13 +97,15 @@
       <div class="row-inline">
         <button id="createCapsule">Crear Cápsula</button>
         <button id="clearFiles" type="button">Limpiar archivos</button>
+
       </div>
     </div>
 
-    <div id="capsulesContainer"></div>
+    <div class="cap" id="capsulesContainer"></div>
+    
   </section>
 
-  <!-- Script principal -->
+  <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
   <script type="module" src="script.js"></script>
 </body>
 </html>
